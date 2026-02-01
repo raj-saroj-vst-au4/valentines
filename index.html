@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'xs': '475px',    // Extra small devices (large phones)
+                    'sm': '640px',    // Small devices (tablets)
+                    'md': '768px',    // Medium devices (small laptops)
+                    'lg': '1024px',   // Large devices (laptops/desktops)
+                    'xl': '1280px',   // Extra large devices (large desktops)
+                }
+            }
+        }
+    </script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+```
+    .heart {
+        animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    
+    .celebration {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+    }
+    
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #f0f;
+        animation: confetti-fall 3s linear;
+    }
+    
+    @keyframes confetti-fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    #noBtn {
+        transition: all 0.3s ease;
+    }
+    
+    .shake {
+        animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    /* Responsive container heights for button movement area */
+    .button-container {
+        min-height: 100px;
+    }
+    
+    @media (min-width: 640px) {
+        .button-container {
+            min-height: 120px;
+        }
+    }
+    
+    @media (min-width: 1024px) {
+        .button-container {
+            min-height: 150px;
+        }
+    }
+</style>
+```
+
+</head>
+<body class="flex items-center justify-center p-4">
+
+```
+<!-- Celebration container -->
+<div class="celebration" id="celebration"></div>
+
+<!-- Main container -->
+<div class="text-center" id="questionContainer">
+    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 xs:p-6 sm:p-8 md:p-10 lg:p-12 xl:p-14 max-w-sm xs:max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto fade-in">
+        <!-- Heart emoji -->
+        <div class="text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl mb-4 xs:mb-5 sm:mb-6 md:mb-7 lg:mb-8 heart">
+            💝
+        </div>
+        
+        <!-- Question -->
+        <h1 class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4 xs:mb-5 sm:mb-6 md:mb-7 lg:mb-8 px-2" id="questionText">
+            Will you be my Valentine?
+        </h1>
+        
+        <!-- GIF placeholder (cute bear or similar) -->
+        <div class="mb-4 xs:mb-5 sm:mb-6 md:mb-7 lg:mb-8">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGU5bzl5aWpmNmh5YXFzdXh6a3NsdW04cHRnZng5bXI5cmx6cmIwaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26xBuq3ganYoTUwuc/giphy.gif" 
+                 alt="Cute bear with hearts" 
+                 class="w-32 xs:w-40 sm:w-48 md:w-56 lg:w-64 xl:w-72 mx-auto rounded-xl sm:rounded-2xl"
+                 id="mainGif">
+        </div>
+        
+        <!-- Buttons container -->
+        <div class="button-container flex flex-col sm:flex-row gap-3 sm:gap-4 md:gap-5 lg:gap-6 justify-center items-center relative">
+            <button id="yesBtn" 
+                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 xs:py-2.5 xs:px-7 sm:py-3 sm:px-8 md:py-3.5 md:px-10 lg:py-4 lg:px-12 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl">
+                Yes! 💕
+            </button>
+            
+            <button id="noBtn" 
+                    class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-5 xs:py-2.5 xs:px-6 sm:py-3 sm:px-7 md:py-3.5 md:px-8 lg:py-4 lg:px-10 rounded-full shadow-lg transition-all duration-300 text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl absolute sm:relative">
+                No 😢
+            </button>
+        </div>
+        
+        <!-- Encouragement text -->
+        <p class="mt-4 xs:mt-5 sm:mt-6 md:mt-7 lg:mt-8 text-gray-600 text-xs xs:text-sm sm:text-base md:text-lg lg:text-xl px-2" id="encouragement"></p>
+    </div>
+</div>
+
+<!-- Success message (hidden initially) -->
+<div class="hidden text-center" id="successContainer">
+    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 xs:p-6 sm:p-8 md:p-10 lg:p-12 xl:p-14 max-w-sm xs:max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto fade-in">
+        <div class="text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl mb-4 xs:mb-5 sm:mb-6 md:mb-7 lg:mb-8">
+            🎉💖🎉
+        </div>
+        
+        <h1 class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-pink-600 mb-4 xs:mb-5 sm:mb-6 md:mb-7 lg:mb-8 px-2">
+            Yay! I knew you'd say yes!
+        </h1>
+        
+        <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGU5bzl5aWpmNmh5YXFzdXh6a3NsdW04cHRnZng5bXI5cmx6cmIwaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Rt0ILm8fou5TVx47xv/giphy.gif" 
+             alt="Happy celebration bear with hearts" 
+             class="w-32 xs:w-40 sm:w-48 md:w-56 lg:w-64 xl:w-72 mx-auto rounded-xl sm:rounded-2xl mb-4 xs:mb-5 sm:mb-6 md:mb-7 lg:mb-8">
+        
+        <p class="text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-700 px-2">
+            I'm so happy! Can't wait for our Valentine's Day together! 💕
+        </p>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        let noClickCount = 0;
+        let yesBtnSize = 1;
+        
+        const encouragements = [
+            "Are you sure? 🥺",
+            "Please? Pretty please? 🙏",
+            "Think about it again! 💭",
+            "You might regret this! 😢",
+            "Don't break my heart! 💔",
+            "I'll be really sad! 😭",
+            "Just give it a chance! ✨",
+            "One more time... Yes? 🌟"
+        ];
+        
+        // Function to get device type based on screen width
+        function getDeviceType() {
+            const width = $(window).width();
+            if (width < 475) return 'mobile';        // Mobile phones
+            if (width < 640) return 'xs';            // Large phones
+            if (width < 768) return 'tablet';        // Tablets
+            if (width < 1024) return 'md';           // Small laptops
+            if (width < 1280) return 'laptop';       // Laptops
+            return 'desktop';                         // Large desktops
+        }
+        
+        // Function to get movement parameters based on device
+        function getMovementParams() {
+            const deviceType = getDeviceType();
+            const params = {
+                'mobile': { rangeX: 250, rangeY: 150, offsetX: 20, offsetY: 20 },
+                'xs': { rangeX: 300, rangeY: 180, offsetX: 30, offsetY: 30 },
+                'tablet': { rangeX: 400, rangeY: 200, offsetX: 40, offsetY: 40 },
+                'md': { rangeX: 500, rangeY: 250, offsetX: 50, offsetY: 50 },
+                'laptop': { rangeX: 600, rangeY: 300, offsetX: 60, offsetY: 60 },
+                'desktop': { rangeX: 700, rangeY: 350, offsetX: 80, offsetY: 80 }
+            };
+            return params[deviceType] || params['mobile'];
+        }
+        
+        // Yes button click
+        $('#yesBtn').click(function() {
+            $('#questionContainer').fadeOut(500, function() {
+                $('#successContainer').removeClass('hidden').hide().fadeIn(500);
+            });
+            
+            // Create confetti
+            createConfetti();
+        });
+        
+        // No button hover/touch - move it around
+        $('#noBtn').on('mouseenter touchstart', function(e) {
+            e.preventDefault();
+            
+            noClickCount++;
+            
+            // Increase Yes button size responsively
+            const deviceType = getDeviceType();
+            let sizeIncrement = 0.2;
+            
+            // Adjust size increment based on device
+            switch(deviceType) {
+                case 'mobile':
+                    sizeIncrement = 0.15;
+                    break;
+                case 'xs':
+                    sizeIncrement = 0.18;
+                    break;
+                case 'tablet':
+                    sizeIncrement = 0.2;
+                    break;
+                case 'md':
+                    sizeIncrement = 0.22;
+                    break;
+                case 'laptop':
+                    sizeIncrement = 0.25;
+                    break;
+                case 'desktop':
+                    sizeIncrement = 0.3;
+                    break;
+            }
+            
+            yesBtnSize += sizeIncrement;
+            $('#yesBtn').css({
+                'transform': `scale(${yesBtnSize})`,
+                'transition': 'transform 0.3s ease'
+            });
+            
+            // Show encouragement message
+            if (noClickCount <= encouragements.length) {
+                $('#encouragement').text(encouragements[noClickCount - 1]).addClass('shake');
+                setTimeout(() => $('#encouragement').removeClass('shake'), 500);
+            }
+            
+            // Move the No button to random position
+            const container = $(this).parent();
+            const btnWidth = $(this).outerWidth();
+            const btnHeight = $(this).outerHeight();
+            const params = getMovementParams();
+            
+            let randomX, randomY;
+            
+            if ($(window).width() < 640) { // Mobile and XS devices
+                randomX = Math.random() * params.rangeX - params.offsetX;
+                randomY = Math.random() * params.rangeY - params.offsetY;
+            } else {
+                // Tablet and larger
+                const containerWidth = container.width();
+                const maxX = Math.min(containerWidth - btnWidth, params.rangeX);
+                const maxY = params.rangeY;
+                
+                randomX = Math.random() * maxX - (maxX / 2);
+                randomY = Math.random() * maxY - (maxY / 2);
+            }
+            
+            $(this).css({
+                'position': 'absolute',
+                'left': '50%',
+                'top': '50%',
+                'transform': `translate(calc(-50% + ${randomX}px), calc(-50% + ${randomY}px)) scale(0.9)`,
+                'transition': 'all 0.3s ease'
+            });
+        });
+        
+        // Prevent click on No button
+        $('#noBtn').click(function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Reset No button position on window resize
+        let resizeTimer;
+        $(window).resize(function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                if ($('#noBtn').css('position') === 'absolute') {
+                    $('#noBtn').css({
+                        'position': 'absolute',
+                        'left': '50%',
+                        'top': '50%',
+                        'transform': 'translate(-50%, -50%)'
+                    });
+                }
+            }, 250);
+        });
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff0080', '#ff8c00', '#ffd700', '#00ff00', '#00bfff', '#ff1493'];
+            const celebration = $('#celebration');
+            const confettiCount = $(window).width() < 640 ? 60 : 100; // Less confetti on mobile
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = $('<div class="confetti"></div>');
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const animationDelay = Math.random() * 3;
+                    const size = Math.random() * 8 + 6; // Random size between 6-14px
+                    
+                    confetti.css({
+                        'left': left + '%',
+                        'background': color,
+                        'animation-delay': animationDelay + 's',
+                        'width': size + 'px',
+                        'height': size + 'px'
+                    });
+                    
+                    celebration.append(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+        
+        // Add some floating hearts in background
+        function createFloatingHeart() {
+            const deviceType = getDeviceType();
+            const sizes = {
+                'mobile': '16px',
+                'xs': '18px',
+                'tablet': '20px',
+                'md': '22px',
+                'laptop': '24px',
+                'desktop': '26px'
+            };
+            
+            const heart = $('<div style="position: fixed; opacity: 0.3; pointer-events: none; animation: float-up 4s linear;">❤️</div>');
+            heart.css({
+                'left': Math.random() * 100 + '%',
+                'bottom': '-50px',
+                'font-size': sizes[deviceType] || sizes['mobile']
+            });
+            $('body').append(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        
+        // Create floating hearts periodically - less frequent on mobile
+        const heartInterval = $(window).width() < 640 ? 3000 : 2000;
+        setInterval(createFloatingHeart, heartInterval);
+        
+        // Add float-up animation
+        $('<style>@keyframes float-up { to { transform: translateY(-100vh); opacity: 0; } }</style>').appendTo('head');
+        
+        // Display current device info in console (for debugging)
+        console.log('Current device type:', getDeviceType());
+        console.log('Window width:', $(window).width());
+        
+        $(window).resize(function() {
+            console.log('Device type changed to:', getDeviceType());
+            console.log('Window width:', $(window).width());
+        });
+    });
+</script>
+```
+
+</body>
+</html>
